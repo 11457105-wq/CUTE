@@ -23,11 +23,29 @@ st.markdown("""
     .stTextArea > div > div > textarea {
         background-color: #1e293b !important;
         color: #f1f5f9 !important;
-        border: 1px solid #475569 !important;
+        border: 1px solid #64748b !important;
     }
     .stSelectbox > div > div {
         background-color: #1e293b !important;
         color: #f1f5f9 !important;
+        border: 1px solid #64748b !important;
+    }
+    .stSelectbox [data-baseweb="select"] {
+        background-color: #1e293b !important;
+        color: #f1f5f9 !important;
+    }
+    .stSelectbox [data-baseweb="select"] * {
+        color: #f1f5f9 !important;
+    }
+    div[data-baseweb="popover"] {
+        background-color: #1e293b !important;
+    }
+    div[data-baseweb="popover"] li {
+        color: #f1f5f9 !important;
+        background-color: #1e293b !important;
+    }
+    div[data-baseweb="popover"] li:hover {
+        background-color: #334155 !important;
     }
     .stCheckbox label {
         color: #e2e8f0 !important;
