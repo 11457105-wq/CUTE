@@ -25,6 +25,8 @@ st.markdown("""
         color: #ffffff !important;
         border: 1px solid #64748b !important;
     }
+    
+    /* 下拉選單本體（選中後顯示的字 → 白色） */
     .stSelectbox > div > div {
         background-color: #1e293b !important;
         color: #ffffff !important;
@@ -37,23 +39,26 @@ st.markdown("""
     .stSelectbox [data-baseweb="select"] span {
         color: #ffffff !important;
     }
+    
+    /* 下拉展開後的選項列表 → 淺底 + 深黑字 */
     div[data-baseweb="popover"] {
-        background-color: #1e293b !important;
-        border: 1px solid #64748b !important;
+        background-color: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
     }
     div[data-baseweb="popover"] ul {
-        background-color: #1e293b !important;
+        background-color: #f8fafc !important;
     }
     div[data-baseweb="popover"] li {
-        background-color: #1e293b !important;
-        color: #ffffff !important;
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
     }
     div[data-baseweb="popover"] li span {
-        color: #ffffff !important;
+        color: #0f172a !important;
     }
     div[data-baseweb="popover"] li:hover {
-        background-color: #334155 !important;
+        background-color: #e2e8f0 !important;
     }
+    
     .stCheckbox label {
         color: #f1f5f9 !important;
     }
