@@ -15,7 +15,6 @@ st.markdown("""
     h1 {
         color: #38bdf8 !important;
     }
-    /* 只改說明文字和標籤，不碰輸入框 */
     .stMarkdown, .stMarkdown p, label {
         color: #e2e8f0 !important;
     }
@@ -102,4 +101,15 @@ if submitted:
 請用繁體中文回答，內容要實用、符合學習者程度，避免過難詞彙。直接給出可複製使用的內容。"""
 
         st.success("✅ 提示詞已生成！請複製下方內容，貼到 ChatGPT / Claude / Gemini 等 AI 使用。")
-        st.markdown(f'<div class="output-box">{prompt
+        st.markdown(f'<div class="output-box">{prompt}</div>', unsafe_allow_html=True)
+        st.code(prompt, language=None)
+        
+        st.download_button(
+            label="📥 下載提示詞 (.txt)",
+            data=prompt,
+            file_name="生詞簡報提示詞.txt",
+            mime="text/plain"
+        )
+
+st.markdown("---")
+st.caption("提示：生成後可直接複製到任何大型語言模型使用。建議搭配「請用繁體中文回答」效果更佳。")
