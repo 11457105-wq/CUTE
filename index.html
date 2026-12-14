@@ -20,8 +20,6 @@
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --border: #1e293b;
-            --success: #10b981;
-            --warning: #f59e0b;
         }
 
         * {
@@ -38,27 +36,13 @@
             line-height: 1.6;
             background-image: 
                 radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 70%);
+                radial-gradient(ellipse at 80% 80%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
         }
 
         .header {
             padding: 2rem 1.5rem 1rem;
             text-align: center;
             position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 300px;
-            background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
-            pointer-events: none;
         }
 
         .logo {
@@ -68,7 +52,6 @@
             color: var(--accent);
             margin-bottom: 0.75rem;
             text-transform: uppercase;
-            position: relative;
         }
 
         .title {
@@ -79,7 +62,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            position: relative;
         }
 
         .subtitle {
@@ -158,27 +140,11 @@
             min-height: 200px;
         }
 
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
         .card:hover {
             background: var(--bg-card-hover);
             border-color: rgba(0, 212, 255, 0.3);
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent-glow);
-        }
-
-        .card:hover::before {
-            opacity: 1;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
 
         .card-badge {
@@ -189,7 +155,6 @@
             padding: 0.2rem 0.6rem;
             border-radius: 999px;
             font-weight: 500;
-            letter-spacing: 0.03em;
         }
 
         .badge-basic {
@@ -214,14 +179,12 @@
             font-size: 1.4rem;
             margin-bottom: 1rem;
             background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(124, 58, 237, 0.15));
-            border: 1px solid rgba(0, 212, 255, 0.2);
         }
 
         .card-title {
             font-size: 1.15rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
-            color: var(--text-primary);
         }
 
         .card-desc {
@@ -239,25 +202,10 @@
             font-size: 0.9rem;
             font-weight: 500;
             text-decoration: none;
-            transition: gap 0.2s ease;
         }
 
         .card-link:hover {
             gap: 0.7rem;
-        }
-
-        .card-link::after {
-            content: '→';
-            font-size: 1.1rem;
-        }
-
-        .card.disabled {
-            opacity: 0.55;
-            pointer-events: none;
-        }
-
-        .card.disabled .card-link {
-            color: var(--text-muted);
         }
 
         .footer {
@@ -270,12 +218,8 @@
         }
 
         @media (max-width: 600px) {
-            .title {
-                font-size: 1.7rem;
-            }
-            .grid {
-                grid-template-columns: 1fr;
-            }
+            .title { font-size: 1.7rem; }
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -300,7 +244,7 @@
                 <div class="card-icon">📝</div>
                 <h3 class="card-title">生詞簡報提示詞生成器</h3>
                 <p class="card-desc">輸入生詞與目標等級，自動產生適合製作簡報的優化提示詞，可直接貼給 AI 使用。</p>
-                <a href="#" class="card-link">開啟工具</a>
+                <a href="https://annie01.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
 
             <div class="card" data-category="basic">
@@ -308,7 +252,7 @@
                 <div class="card-icon">📘</div>
                 <h3 class="card-title">語法點簡報提示詞生成器</h3>
                 <p class="card-desc">針對特定語法點，產生結構完整的簡報製作提示詞，包含例句、對比與練習建議。</p>
-                <a href="#" class="card-link">開啟工具</a>
+                <a href="https://cute02.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
 
             <div class="card" data-category="basic">
@@ -316,7 +260,7 @@
                 <div class="card-icon">🎨</div>
                 <h3 class="card-title">生詞示意圖／影片提示詞</h3>
                 <p class="card-desc">為生詞產生適合 AI 繪圖或影片生成工具的提示詞，幫助視覺化教學。</p>
-                <a href="#" class="card-link">開啟工具</a>
+                <a href="https://cute03.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
 
             <div class="card" data-category="basic">
@@ -324,7 +268,7 @@
                 <div class="card-icon">📊</div>
                 <h3 class="card-title">教材等級比對工具</h3>
                 <p class="card-desc">快速查詢詞彙／語法點對應的 TBCL 或 TOCFL 等級，並提供官方資源連結。</p>
-                <a href="#" class="card-link">開啟工具</a>
+                <a href="https://cute04.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
 
             <div class="card" data-category="basic">
@@ -332,7 +276,7 @@
                 <div class="card-icon">🔀</div>
                 <h3 class="card-title">Information Gap 工作單生成器</h3>
                 <p class="card-desc">根據主題與等級，自動產生資訊差活動工作單，促進真實溝通。</p>
-                <a href="#" class="card-link">開啟工具</a>
+                <a href="https://cute05.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
         </div>
 
@@ -343,7 +287,7 @@
                 <div class="card-icon">🔗</div>
                 <h3 class="card-title">關係子句練習生成器</h3>
                 <p class="card-desc">針對 L2 學習者關係子句（的字結構）常見錯誤，自動產生分級練習與診斷題。</p>
-                <a href="#" class="card-link">開啟工具</a>
+                <a href="https://cute06.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
 
             <div class="card" data-category="advanced">
@@ -351,15 +295,7 @@
                 <div class="card-icon">✨</div>
                 <h3 class="card-title">「了」字用法診斷與練習</h3>
                 <p class="card-desc">診斷學習者「了」的常見偏誤，並自動產生針對性練習與清楚解釋。</p>
-                <a href="#" class="card-link">開啟工具</a>
-            </div>
-
-            <div class="card disabled" data-category="advanced">
-                <span class="card-badge badge-advanced">自創 C</span>
-                <div class="card-icon">🚀</div>
-                <h3 class="card-title">更多工具開發中</h3>
-                <p class="card-desc">之後可再擴充其他痛點工具（例如：漢字部件教學、聽力資訊差等）。</p>
-                <span class="card-link">即將推出</span>
+                <a href="https://cute07.streamlit.app/" class="card-link" target="_blank">開啟工具</a>
             </div>
         </div>
     </main>
