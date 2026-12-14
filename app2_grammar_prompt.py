@@ -10,22 +10,55 @@ st.set_page_config(
 st.markdown("""
 <style>
     .stApp {
-        background: linear-gradient(180deg, #0a0e17 0%, #111827 100%);
-        color: #e2e8f0;
+        background-color: #0f172a;
+        color: #f8fafc;
     }
-    h1, h2, h3 { color: #00d4ff !important; }
-    .stTextInput > div > div > input, .stTextArea > div > div > textarea {
-        background-color: #1a2332; color: #e2e8f0; border: 1px solid #1e293b;
+    h1, h2, h3 {
+        color: #38bdf8 !important;
     }
-    .stSelectbox > div > div { background-color: #1a2332; color: #e2e8f0; }
+    p, label, span, div, .stMarkdown {
+        color: #f1f5f9 !important;
+    }
+    .stTextInput > div > div > input,
+    .stTextArea > div > div > textarea {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+        border: 1px solid #64748b !important;
+    }
+    .stSelectbox > div > div {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+        border: 1px solid #64748b !important;
+    }
+    .stSelectbox [data-baseweb="select"] * {
+        color: #ffffff !important;
+    }
+    .stMultiSelect > div > div {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+    }
+    .stCheckbox label {
+        color: #f1f5f9 !important;
+    }
     .stButton > button {
-        background: linear-gradient(135deg, #00d4ff, #7c3aed);
-        color: white; border: none; font-weight: 600;
+        background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
+        color: white !important;
+        border: none !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
     }
     .output-box {
-        background: #1a2332; border: 1px solid #00d4ff33;
-        border-radius: 12px; padding: 1.25rem; margin-top: 1rem;
-        white-space: pre-wrap; line-height: 1.7;
+        background-color: #1e293b;
+        border: 1px solid #38bdf8;
+        border-radius: 10px;
+        padding: 1.2rem;
+        margin-top: 1rem;
+        white-space: pre-wrap;
+        line-height: 1.7;
+        color: #f8fafc;
+    }
+    .stCaption {
+        color: #94a3b8 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -85,26 +118,23 @@ if submitted:
    - 使用時機與限制
 
 4. **真實情境例句**（至少 6 句，標註拼音，符合目標等級）
-   - 涵蓋不同情境
-   - 難度適中
 
 5. **常見偏誤與糾正**
    - 列出 3-5 個 L2 學習者常犯的錯誤
    - 正確說法 + 簡短解釋為什麼錯
-
 """
         if comparison:
-            prompt += f"""6. **與「{comparison}」的比較**
+            prompt += f"""
+6. **與「{comparison}」的比較**
    - 相同點
-   - 不同點（用表格或清楚對比）
+   - 不同點
    - 什麼時候用哪個
-
 """
-        prompt += """7. **簡報分頁建議**（建議怎麼拆成幾頁，每頁重點）
+        prompt += """
+7. **簡報分頁建議**
+8. **課堂練習活動建議**（2-3 個）
 
-8. **課堂練習活動建議**（2-3 個，適合分組或個人）
-
-請用繁體中文回答，內容要清楚、實用、符合學習者程度。直接給出可複製使用的內容。"""
+請用繁體中文回答，內容要清楚、實用、符合學習者程度。"""
 
         st.success("✅ 提示詞已生成！")
         st.markdown(f'<div class="output-box">{prompt}</div>', unsafe_allow_html=True)
