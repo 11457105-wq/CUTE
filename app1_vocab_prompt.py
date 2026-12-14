@@ -10,65 +10,64 @@ st.set_page_config(
 st.markdown("""
 <style>
     .stApp {
-        background-color: #0f172a;
-        color: #f8fafc;
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
     }
     h1, h2, h3 {
         color: #38bdf8 !important;
     }
-    p, label, span, div, .stMarkdown {
+    p, label, .stMarkdown, .stMarkdown p {
         color: #f1f5f9 !important;
     }
-    .stTextInput > div > div > input,
-    .stTextArea > div > div > textarea {
+    
+    /* 輸入框 */
+    .stTextInput input, .stTextArea textarea {
         background-color: #1e293b !important;
         color: #ffffff !important;
         border: 1px solid #64748b !important;
     }
     
-    /* 下拉選單本體（選中後顯示的字 → 白色） */
-    .stSelectbox > div > div {
+    /* ===== 下拉選單重點加強 ===== */
+    div[data-baseweb="select"] > div {
         background-color: #1e293b !important;
         color: #ffffff !important;
-        border: 1px solid #64748b !important;
+        border-color: #64748b !important;
     }
-    .stSelectbox [data-baseweb="select"] {
-        background-color: #1e293b !important;
+    div[data-baseweb="select"] span {
         color: #ffffff !important;
     }
-    .stSelectbox [data-baseweb="select"] span {
+    div[data-baseweb="select"] div {
         color: #ffffff !important;
     }
     
-    /* 下拉展開後的選項列表 → 淺底 + 深黑字 */
-    div[data-baseweb="popover"] {
-        background-color: #f8fafc !important;
-        border: 1px solid #cbd5e1 !important;
+    /* 下拉選項列表 */
+    ul[role="listbox"] {
+        background-color: #ffffff !important;
     }
-    div[data-baseweb="popover"] ul {
-        background-color: #f8fafc !important;
+    ul[role="listbox"] li {
+        background-color: #ffffff !important;
+        color: #000000 !important;
     }
-    div[data-baseweb="popover"] li {
-        background-color: #f8fafc !important;
-        color: #0f172a !important;
+    ul[role="listbox"] li span {
+        color: #000000 !important;
     }
-    div[data-baseweb="popover"] li span {
-        color: #0f172a !important;
-    }
-    div[data-baseweb="popover"] li:hover {
+    ul[role="listbox"] li:hover {
         background-color: #e2e8f0 !important;
     }
     
+    /* 核取方塊 */
     .stCheckbox label {
         color: #f1f5f9 !important;
     }
+    
+    /* 按鈕 */
     .stButton > button {
         background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
-        color: white !important;
+        color: #ffffff !important;
         border: none !important;
         font-weight: 600 !important;
-        border-radius: 8px !important;
     }
+    
     .output-box {
         background-color: #1e293b;
         border: 1px solid #38bdf8;
