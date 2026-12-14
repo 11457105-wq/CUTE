@@ -7,67 +7,15 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+# 只做最基本的美化，不干擾輸入元件
 st.markdown("""
 <style>
     .stApp {
-        background-color: #0f172a !important;
-        color: #f8fafc !important;
+        background-color: #0f172a;
     }
-    h1, h2, h3 {
+    h1 {
         color: #38bdf8 !important;
     }
-    p, label, .stMarkdown, .stMarkdown p {
-        color: #f1f5f9 !important;
-    }
-    
-    /* 輸入框 */
-    .stTextInput input, .stTextArea textarea {
-        background-color: #1e293b !important;
-        color: #ffffff !important;
-        border: 1px solid #64748b !important;
-    }
-    
-    /* ===== 下拉選單重點加強 ===== */
-    div[data-baseweb="select"] > div {
-        background-color: #1e293b !important;
-        color: #ffffff !important;
-        border-color: #64748b !important;
-    }
-    div[data-baseweb="select"] span {
-        color: #ffffff !important;
-    }
-    div[data-baseweb="select"] div {
-        color: #ffffff !important;
-    }
-    
-    /* 下拉選項列表 */
-    ul[role="listbox"] {
-        background-color: #ffffff !important;
-    }
-    ul[role="listbox"] li {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-    }
-    ul[role="listbox"] li span {
-        color: #000000 !important;
-    }
-    ul[role="listbox"] li:hover {
-        background-color: #e2e8f0 !important;
-    }
-    
-    /* 核取方塊 */
-    .stCheckbox label {
-        color: #f1f5f9 !important;
-    }
-    
-    /* 按鈕 */
-    .stButton > button {
-        background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
-        color: #ffffff !important;
-        border: none !important;
-        font-weight: 600 !important;
-    }
-    
     .output-box {
         background-color: #1e293b;
         border: 1px solid #38bdf8;
@@ -77,9 +25,6 @@ st.markdown("""
         white-space: pre-wrap;
         line-height: 1.7;
         color: #f8fafc;
-    }
-    .stCaption {
-        color: #94a3b8 !important;
     }
 </style>
 """, unsafe_allow_html=True)
