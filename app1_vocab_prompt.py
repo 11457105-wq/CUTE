@@ -9,68 +9,77 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+    /* 整體背景 */
     .stApp {
-        background: linear-gradient(180deg, #0a0e17 0%, #111827 100%);
-        color: #e2e8f0;
+        background-color: #0f172a;
+        color: #f8fafc;
     }
+    
+    /* 標題 */
     h1, h2, h3 {
-        color: #00d4ff !important;
+        color: #38bdf8 !important;
     }
-    label, .stMarkdown, p, span, div {
-        color: #e2e8f0 !important;
+    
+    /* 一般文字 */
+    p, label, span, div, .stMarkdown {
+        color: #f1f5f9 !important;
     }
-    .stTextInput > div > div > input, 
+    
+    /* 輸入框與文字區域 */
+    .stTextInput > div > div > input,
     .stTextArea > div > div > textarea {
         background-color: #1e293b !important;
-        color: #f1f5f9 !important;
+        color: #ffffff !important;
         border: 1px solid #64748b !important;
     }
+    
+    /* 下拉選單 */
     .stSelectbox > div > div {
         background-color: #1e293b !important;
-        color: #f1f5f9 !important;
+        color: #ffffff !important;
         border: 1px solid #64748b !important;
     }
-    .stSelectbox [data-baseweb="select"] {
-        background-color: #1e293b !important;
-        color: #f1f5f9 !important;
-    }
+    
+    /* 下拉選單文字強制白色 */
     .stSelectbox [data-baseweb="select"] * {
-        color: #f1f5f9 !important;
+        color: #ffffff !important;
     }
-    div[data-baseweb="popover"] {
-        background-color: #1e293b !important;
-    }
-    div[data-baseweb="popover"] li {
-        color: #f1f5f9 !important;
-        background-color: #1e293b !important;
-    }
-    div[data-baseweb="popover"] li:hover {
-        background-color: #334155 !important;
-    }
+    
+    /* 核取方塊文字 */
     .stCheckbox label {
-        color: #e2e8f0 !important;
+        color: #f1f5f9 !important;
     }
+    
+    /* 按鈕 */
     .stButton > button {
-        background: linear-gradient(135deg, #00d4ff, #7c3aed) !important;
+        background: linear-gradient(90deg, #0ea5e9, #8b5cf6) !important;
         color: white !important;
         border: none !important;
         font-weight: 600 !important;
+        border-radius: 8px !important;
     }
-    .stButton > button:hover {
-        opacity: 0.9;
+    
+    /* 成功訊息 */
+    .stSuccess {
+        background-color: #064e3b !important;
+        color: #a7f3d0 !important;
     }
+    
+    /* 輸出框 */
     .output-box {
-        background: #1e293b;
-        border: 1px solid #00d4ff66;
-        border-radius: 12px;
-        padding: 1.25rem;
+        background-color: #1e293b;
+        border: 1px solid #38bdf8;
+        border-radius: 10px;
+        padding: 1.2rem;
         margin-top: 1rem;
         white-space: pre-wrap;
-        font-family: 'Noto Sans TC', monospace;
         line-height: 1.7;
-        color: #f1f5f9;
+        color: #f8fafc;
+        font-size: 0.95rem;
     }
-    .stCaption, small {
+    
+    /* 提示文字 */
+    .stCaption {
         color: #94a3b8 !important;
     }
 </style>
