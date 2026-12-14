@@ -10,97 +10,85 @@ st.set_page_config(
 st.markdown("""
 <style>
     .stApp {
-        background: linear-gradient(180deg, #0a0e17 0%, #111827 100%);
-        color: #e2e8f0;
+        background-color: #0f172a;
     }
-    h1, h2, h3 { color: #00d4ff !important; }
-    .stTextInput > div > div > input {
-        background-color: #1a2332; color: #e2e8f0; border: 1px solid #1e293b;
+    h1 {
+        color: #38bdf8 !important;
     }
-    .stButton > button {
-        background: linear-gradient(135deg, #00d4ff, #7c3aed);
-        color: white; border: none; font-weight: 600;
+    .stMarkdown, .stMarkdown p, label {
+        color: #e2e8f0 !important;
     }
-    .resource-card {
-        background: #1a2332;
-        border: 1px solid #1e293b;
-        border-radius: 12px;
-        padding: 1.25rem;
-        margin-bottom: 1rem;
+    .output-box {
+        background-color: #1e293b;
+        border: 1px solid #38bdf8;
+        border-radius: 10px;
+        padding: 1.2rem;
+        margin-top: 1rem;
+        white-space: pre-wrap;
+        line-height: 1.7;
+        color: #f8fafc;
     }
-    .resource-card a {
-        color: #00d4ff;
-        text-decoration: none;
-        font-weight: 500;
-    }
-    .resource-card a:hover {
-        text-decoration: underline;
+    .stCaption {
+        color: #94a3b8 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
 st.title("📊 教材等級比對工具")
-st.markdown("快速查詢詞彙／語法對應等級，並連結官方資源。")
+st.markdown("快速查詢詞彙或語法點對應的 TBCL / TOCFL 等級，並提供教學建議。")
 
-st.subheader("官方資源快速連結")
+with st.form("level_form"):
+    content = st.text_area(
+        "請輸入要查詢的詞彙或語法點（可一次多個，用逗號或換行分隔）",
+        placeholder="例如：\n預約\n把字句\n雖然...但是...",
+        height=150
+    )
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        query_type = st.selectbox("查詢類型", ["詞彙", "語法點", "混合"])
+    with col2:
+        need_example = st.checkbox("同時提供簡單例句", value=True)
+    
+    submitted = st.form_submit_button("🔍 開始查詢", use_container_width=True)
 
-col1, col2 = st.columns(2)
-
-with col1:
-    st.markdown("""
-    <div class="resource-card">
-        <h4>🇹🇼 國教院 TBCL</h4>
-        <p>臺灣華語文能力基準</p>
-        <a href="https://coct.naer.edu.tw/" target="_blank">進入國教院華語文語料庫與能力基準整合應用系統 →</a><br><br>
-        <a href="https://www.naer.edu.tw/" target="_blank">國家教育研究院官網 →</a>
-    </div>
-    """, unsafe_allow_html=True)
-
-with col2:
-    st.markdown("""
-    <div class="resource-card">
-        <h4>📝 TOCFL 華語文能力測驗</h4>
-        <p>官方等級與詞彙表</p>
-        <a href="https://tocfl.edu.tw/" target="_blank">TOCFL 官方網站 →</a><br><br>
-        <a href="https://tocfl.edu.tw/index.php/exam/download" target="_blank">下載詞彙表與語法表 →</a>
-    </div>
-    """, unsafe_allow_html=True)
-
-st.markdown("---")
-st.subheader("簡易等級對照參考")
-
-st.markdown("""
-| TOCFL | TBCL | CEFR | 大致程度 |
-|-------|------|------|----------|
-| 入門級 | 1-2 級 | A1 | 能處理最基本日常需求 |
-| 基礎級 | 3 級 | A2 | 能進行簡單社交與生活溝通 |
-| 進階級 | 4 級 | B1 | 能處理一般工作與旅行情境 |
-| 高階級 | 5 級 | B2 | 能討論較抽象話題 |
-| 流利級 | 6-7 級 | C1 | 接近母語者程度 |
-""")
-
-st.markdown("---")
-st.subheader("詞彙／語法等級查詢提示詞")
-
-query = st.text_input("輸入想查詢的詞彙或語法點", placeholder="例如：預約、把字句、了")
-
-if st.button("產生查詢提示詞", use_container_width=True):
-    if query.strip():
-        prompt = f"""請幫我查詢華語「{query}」在以下標準中的等級定位：
-
-1. 臺灣華語文能力基準（TBCL）大約落在幾級？
-2. TOCFL 華語文能力測驗大約對應哪個等級？
-3. 這個詞／語法通常在什麼階段教？
-4. 有哪些相近或容易混淆的詞／語法？
-5. 給 3 個符合該等級的自然例句（附拼音）。
-
-請用繁體中文回答，並盡量參考官方標準。"""
-        
-        st.success("提示詞已生成，可複製到 AI 使用：")
-        st.code(prompt, language=None)
-        st.download_button("📥 下載", data=prompt, file_name=f"{query}_等級查詢.txt", mime="text/plain")
+if submitted:
+    if not content.strip():
+        st.error("請輸入要查詢的內容！")
     else:
-        st.warning("請輸入想查詢的內容")
+        items = [w.strip() for w in content.replace("，", ",").replace("\n", ",").split(",") if w.strip()]
+        items_str = "、".join(items)
+        
+        prompt = f"""你是華語教學與語言等級專家，請幫我查詢以下內容的等級資訊。
+
+查詢內容：{items_str}
+查詢類型：{query_type}
+
+請針對每一項提供：
+1. 預估的 TOCFL 等級
+2. 預估的 TBCL 等級
+3. 簡短說明為什麼是這個等級
+"""
+        if need_example:
+            prompt += "4. 一個符合該等級的簡單例句（標註拼音）\n"
+        
+        prompt += """
+最後請總結：
+- 這些內容整體適合哪個程度的學習者
+- 教學時需要注意的地方
+
+請用繁體中文清楚回答。"""
+
+        st.success("✅ 查詢提示詞已生成！請複製到 AI 使用。")
+        st.markdown(f'<div class="output-box">{prompt}</div>', unsafe_allow_html=True)
+        st.code(prompt, language=None)
+        
+        st.download_button(
+            label="📥 下載提示詞",
+            data=prompt,
+            file_name="等級比對提示詞.txt",
+            mime="text/plain"
+        )
 
 st.markdown("---")
-st.caption("建議教師備課時優先參考國教院 TBCL 與 TOCFL 官方詞彙／語法表。")
+st.caption("參考資源：國家華語測驗推動工作委員會（TOCFL）、華語文能力分級基準（TBCL）")
